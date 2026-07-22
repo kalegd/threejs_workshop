@@ -38,6 +38,7 @@
     <script type="module">
       import * as THREE from 'three';
       import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import InputHandler from './scripts/InputHandler.js';
 
       const canvas = document.querySelector('#scene');
       const scene = new THREE.Scene();
@@ -57,6 +58,8 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      InputHandler.init(canvas, renderer);
 
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enablePan = false;
